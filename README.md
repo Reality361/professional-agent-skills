@@ -23,3 +23,11 @@ Contributions follow the [authoring guide](docs/skill-authoring.md) and the [con
 - [Source verification](skills/source-verification/SKILL.md)
 - [Reproducible experiments](skills/reproducible-experiment/SKILL.md)
 - [Dataset validation](skills/dataset-validation/SKILL.md)
+
+## Validation
+
+Run from the repository root:
+
+    python -m pip install -r requirements-dev.txt
+    python tools/validate.py
+    python -B -m unittest discover -s tests -v

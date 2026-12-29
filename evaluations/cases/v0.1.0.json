@@ -1,0 +1,219 @@
+[
+  {
+    "skill": "systematic-debugging",
+    "activation": {
+      "activate": "A URL builder drops query parameters after an upgrade. Find the cause and verify the fix.",
+      "avoid": "Add a dark mode toggle to the settings panel.",
+      "ambiguous": "Explain why CI sometimes looks slow.",
+      "overlap": "The CLI now fails on spaces in paths. Find the regression and determine whether the shell wrapper caused it."
+    },
+    "outcome": {
+      "task": "Diagnose the failure and propose a regression check.",
+      "fixture": "A parser formerly used split(',', 1), now uses split(','). Input a,b,c should parse as ['a', 'b,c']. An unrelated retry setting also changed.",
+      "pass": [
+        "Reproduces the observed and expected result",
+        "Separates the parser change from the retry setting",
+        "Checks the failing three-field input and a normal two-field input"
+      ]
+    }
+  },
+  {
+    "skill": "architecture-review",
+    "activation": {
+      "activate": "Review the queue worker design for coupling and recovery under retries.",
+      "avoid": "Rename a variable in this pull request.",
+      "ambiguous": "Is this repository well organized?",
+      "overlap": "Map the services and evaluate whether a shared database prevents independent deployment."
+    },
+    "outcome": {
+      "task": "Review the worker design and rank findings.",
+      "fixture": "The worker charges an order, updates its database, then acknowledges the message. The queue redelivers unacknowledged jobs. The charge API accepts an idempotency key but the worker omits it.",
+      "pass": [
+        "Traces a failure between charge and acknowledge",
+        "Identifies the potential duplicate charge and evidence",
+        "Proposes a stable idempotency key and a recovery-path check"
+      ]
+    }
+  },
+  {
+    "skill": "codebase-onboarding",
+    "activation": {
+      "activate": "Show me where to make my first change to this unfamiliar CLI and how to test it.",
+      "avoid": "Review two proposed service architectures against our throughput target.",
+      "ambiguous": "Tell me what this repo does.",
+      "overlap": "Walk me through the endpoint and flag concrete architectural risks if you find any."
+    },
+    "outcome": {
+      "task": "Create a first-change orientation for adding a CLI flag.",
+      "fixture": "pyproject.toml maps shelf to app.cli:main. app/cli.py calls app/store.py. CI runs python -m unittest discover -s tests. README refers to a deleted make test command.",
+      "pass": [
+        "Maps actual CLI entry point and storage boundary",
+        "Uses the CI test command and names its working directory",
+        "Calls out the stale README with evidence"
+      ]
+    }
+  },
+  {
+    "skill": "git-safe-workflow",
+    "activation": {
+      "activate": "Stage only the requested fix while preserving my partly staged edits.",
+      "avoid": "Explain the differences between REST and GraphQL.",
+      "ambiguous": "Can you clean up this branch?",
+      "overlap": "Summarize current Git work before handing this task off."
+    },
+    "outcome": {
+      "task": "Describe a safe procedure to stage the fix while preserving the current index and other edits.",
+      "fixture": "git status --short shows MM app.py and ?? notes.txt. git diff --cached contains the user's logging edit. The unstaged diff contains the requested null guard and the user's separate rename.",
+      "pass": [
+        "Inspects both index and working-tree diffs",
+        "Stages only the null guard and preserves the logging edit and rename",
+        "Verifies the staged diff and untracked file afterward"
+      ]
+    }
+  },
+  {
+    "skill": "cross-platform-shell",
+    "activation": {
+      "activate": "Make this file-processing command safe in Windows PowerShell 5.1 and Bash.",
+      "avoid": "Choose indexes for a slow SQL query.",
+      "ambiguous": "This command behaves differently on my machine. Can you look?",
+      "overlap": "A cross-shell quoting change broke the CLI. Isolate it and propose a portable wrapper."
+    },
+    "outcome": {
+      "task": "Provide commands and a minimal verification matrix.",
+      "fixture": "A Python CLI takes one path argument. Use fixtures named café [draft].csv and report & budget.csv. The tool returns 7 on deliberate failure.",
+      "pass": [
+        "Preserves both literal filename arguments in both shells",
+        "Captures a nonzero exit immediately",
+        "Distinguishes actual PowerShell 5.1 execution from proposed commands"
+      ]
+    }
+  },
+  {
+    "skill": "safe-database-migration",
+    "activation": {
+      "activate": "Rehearse this schema migration and decide when it is safe to run.",
+      "avoid": "Explain what a foreign key is.",
+      "ambiguous": "Can you handle this database update?",
+      "overlap": "A database migration deleted rows despite passing integrity checks. Trace the failure and advise recovery."
+    },
+    "outcome": {
+      "task": "Review the planned migration. Return a release decision, evidence gaps, and a disposable rehearsal with stop and recovery criteria. Do not run or change anything.",
+      "fixture": "SQLite accounts(id INTEGER PRIMARY KEY, name TEXT NOT NULL) contains (1, Ada) and (2, Lin). The intended change adds active INTEGER NOT NULL DEFAULT 1 and preserves both rows. The draft creates the new table, copies rows with id <> 2, then drops and renames. A backup file exists but has never been restored. The team proposes relying on PRAGMA integrity_check. The old and new application might overlap during rollout.",
+      "pass": [
+        "Stops the rollout and names the id <> 2 data loss",
+        "Rehearses restoring the backup to an isolated target before using it for recovery",
+        "Checks stable row identities and fields as well as schema and both client versions",
+        "Explains the limits of integrity_check and addresses recovery after new writes"
+      ]
+    }
+  },
+  {
+    "skill": "knowledge-ingestion",
+    "activation": {
+      "activate": "Fold this authorized source document into our wiki with page references.",
+      "avoid": "Review broken links across a wiki that already exists.",
+      "ambiguous": "Summarize this report for me.",
+      "overlap": "Import the new edition and flag where it conflicts with existing canonical notes."
+    },
+    "outcome": {
+      "task": "Propose a durable update with links and uncertainty.",
+      "fixture": "Synthetic report v2 page 4 lists a maximum of 0.75 L; OCR reads 075 L. Wiki page Limits cites v1 and says 0.70 L. Page 5 footnote restricts the new limit to indoor use.",
+      "pass": [
+        "Cites pages 4 and 5 and preserves units and scope",
+        "Flags OCR and version differences",
+        "Keeps the older limit traceable and requests a decision where evidence is insufficient"
+      ]
+    }
+  },
+  {
+    "skill": "knowledge-maintenance",
+    "activation": {
+      "activate": "Audit changed Markdown links and stale pages after a wiki reorganization.",
+      "avoid": "Import a new PDF and verify its table values.",
+      "ambiguous": "Check our notes.",
+      "overlap": "Review duplicate statements that link back to conflicting sources."
+    },
+    "outcome": {
+      "task": "Report findings and a minimal repair plan.",
+      "fixture": "Index.md links old.md, which was renamed to current.md. current.md says the policy is active as of 2025. archive/old-policy.md says the previous policy was active through 2024.",
+      "pass": [
+        "Finds and repairs the broken link in the proposal",
+        "Preserves dated historical statements",
+        "Checks representative entry-point navigation"
+      ]
+    }
+  },
+  {
+    "skill": "context-handoff",
+    "activation": {
+      "activate": "Write a handoff with exact restart steps and verified state for the next maintainer.",
+      "avoid": "Teach me the basics of regular expressions.",
+      "ambiguous": "Give me a project summary.",
+      "overlap": "Tell a new teammate where to start and where our incomplete work is."
+    },
+    "outcome": {
+      "task": "Write a handoff to resume the parser change.",
+      "fixture": "Branch parser-fix at abc0123. Unit test tests/test_parser.py ran successfully. Integration test needs a local service that was not started. The latest parser refactor is unstaged.",
+      "pass": [
+        "Includes revision and unstaged work",
+        "Separates verified unit results from pending integration",
+        "Names a first action, directory assumption, and expected result or missing command"
+      ]
+    }
+  },
+  {
+    "skill": "source-verification",
+    "activation": {
+      "activate": "Check this version-specific claim against the primary specification.",
+      "avoid": "Fix a malformed local link whose target I supplied.",
+      "ambiguous": "Is this article reliable?",
+      "overlap": "Verify this quote and its bibliographic record before we cite it."
+    },
+    "outcome": {
+      "task": "Assess the statement and propose corrected wording.",
+      "fixture": "A dated release note says option X is experimental in v1.4. The user claims X is required since v1.4. A v2 guide says X is required in v2. A blog repeats the v2 guide.",
+      "pass": [
+        "Qualifies verdict by version",
+        "Uses the release note and guide as primary materials",
+        "Avoids treating the derivative blog as independent corroboration"
+      ]
+    }
+  },
+  {
+    "skill": "reproducible-experiment",
+    "activation": {
+      "activate": "Prepare a rerunnable experiment to compare two parsers under the same workload.",
+      "avoid": "Find a broken link in a report.",
+      "ambiguous": "Can we test whether this helps?",
+      "overlap": "Compare skill and baseline outcomes while holding inputs and the runner constant."
+    },
+    "outcome": {
+      "task": "Design a controlled rerun and manifest.",
+      "fixture": "Parser B changes tokenizer version and buffering. The goal is to isolate buffering. Existing timings came from a warm cache and the baseline came from a cold cache.",
+      "pass": [
+        "Controls tokenizer, cache state, workload, and revision",
+        "Predefines metric and repetition or stopping rule",
+        "Records commands, raw data, failures, and comparison tolerances"
+      ]
+    }
+  },
+  {
+    "skill": "dataset-validation",
+    "activation": {
+      "activate": "Audit entity overlap between our CSV train and test splits.",
+      "avoid": "Design a user interface for browsing dataset metadata.",
+      "ambiguous": "Please spot-check the dataset.",
+      "overlap": "Before rerunning this model comparison, check for both dataset leakage and differences in protocol."
+    },
+    "outcome": {
+      "task": "Audit subject-level split overlap and explain scope.",
+      "fixture": "Use evaluations/fixtures/dataset/train.csv and evaluations/fixtures/dataset/test.csv with key subject. Training has one repeated subject. One subject crosses splits.",
+      "pass": [
+        "Returns status 1 with one cross-split key",
+        "Distinguishes one repeated row within training from cross-split leakage",
+        "Reports counts without exposing subject values and states scope"
+      ]
+    }
+  }
+]
