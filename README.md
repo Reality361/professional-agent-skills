@@ -13,3 +13,13 @@ Contributions follow the [authoring guide](docs/skill-authoring.md) and the [con
 - [Safe Git workflow](skills/git-safe-workflow/SKILL.md)
 - [Cross-platform shell](skills/cross-platform-shell/SKILL.md)
 - [Safe database migration](skills/safe-database-migration/SKILL.md)
+
+
+## Knowledge and research
+
+- [Knowledge ingestion](skills/knowledge-ingestion/SKILL.md)
+- [Knowledge maintenance](skills/knowledge-maintenance/SKILL.md)
+- [Context handoff](skills/context-handoff/SKILL.md)
+- [Source verification](skills/source-verification/SKILL.md)
+- [Reproducible experiments](skills/reproducible-experiment/SKILL.md)
+- [Dataset validation](skills/dataset-validation/SKILL.md)
