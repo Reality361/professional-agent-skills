@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Expanded all 12 skill workflows and added playbooks covering practical scenarios and verification steps.
+- Added a read-only composite CSV identifier checker, bundled regression tests, and a site-scoped example.
+- Added the bundled tests to GitHub Actions alongside the repository test suite.
+
 ## 0.1.0 release candidate
 
 - Added 12 standalone skills across engineering, knowledge work, and computational research.

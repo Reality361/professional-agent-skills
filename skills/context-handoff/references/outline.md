@@ -1,7 +1,26 @@
 # Handoff outline
 
-- **Goal and owner** — Requested outcome, scope, recipient, and completion conditions.
-- **Starting state** — Branch or revision, artifact locations, pending changes, and environment assumptions.
-- **Evidence and decisions** — Verified results with commands and outputs, design choices with reasons, and one-way operations already applied.
-- **Next action** — Working directory, command or file, required access, and the expected signal.
-- **Open work** — Prioritized next steps, known failure modes, who can resolve blockers, and when to stop or escalate.
+Use only sections applicable to the task. A short handoff may combine sections.
+
+```markdown
+# Handoff: [task / milestone]
+Updated: [date/time with zone if material]
+Recipient / owner:
+## Goal and acceptance criteria
+Scope, requested deliverable, constraints, explicit non-goals.
+## Current state
+Revision/worktree or artifact version; changed paths; live operations; status evidence.
+## Decisions and invariants
+Decision -> reason -> source / revisit condition.
+## Verified work and failed attempts
+Command or observation -> result -> evidence locator. Mark inherited claims.
+## Resume here
+1. Directory / file / exact command; required inputs; expected signal; stop condition.
+2. Prioritized remaining work, dependencies, owner.
+## Validation and recovery
+Completion checks, external effects, rollback/reconciliation limits.
+## Blockers and open questions
+Missing evidence, access or decision, and how to resolve it.
+```
+
+Do not populate unsupported fields with guesses. Record `unknown` or `not applicable`.

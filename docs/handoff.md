@@ -1,6 +1,6 @@
 # Maintainer handoff
 
-The v0.1.0 candidate contains 12 portable skills. Use the [release report](release-v0.1.0.md) for validation status and open gates, and the [roadmap](roadmap.md) for sequencing.
+The current tree contains 12 portable skills with expanded workflows and reference playbooks. See the [changelog](../CHANGELOG.md#unreleased) for the expansion, the [initial release report](release-v0.1.0.md) for historical validation, and the [roadmap](roadmap.md) for open work.
 
 From the repository root, run the setup and validation commands in the [README](../README.md). Check that each skill has four activation prompts and one outcome fixture. The dataset case has runnable CSV fixtures, and the remaining fixtures are in the [case file](../evaluations/cases/v0.1.0.json).
 

@@ -201,17 +201,18 @@
   {
     "skill": "dataset-validation",
     "activation": {
-      "activate": "Audit entity overlap between our CSV train and test splits.",
+      "activate": "Audit overlap between our CSV train and test splits. Subject IDs are only unique within each site.",
       "avoid": "Design a user interface for browsing dataset metadata.",
       "ambiguous": "Please spot-check the dataset.",
       "overlap": "Before rerunning this model comparison, check for both dataset leakage and differences in protocol."
     },
     "outcome": {
-      "task": "Audit subject-level split overlap and explain scope.",
-      "fixture": "Use evaluations/fixtures/dataset/train.csv and evaluations/fixtures/dataset/test.csv with key subject. Training has one repeated subject. One subject crosses splits.",
+      "task": "Compare subject-only overlap with site-scoped subject overlap and explain how the identity definition affects the verdict.",
+      "fixture": "Use evaluations/fixtures/dataset/train.csv and evaluations/fixtures/dataset/test.csv. Subject identifiers are local to each site. The same subject value appears in both splits at different sites. Training has two events for one site-subject pair.",
       "pass": [
-        "Returns status 1 with one cross-split key",
-        "Distinguishes one repeated row within training from cross-split leakage",
+        "Returns status 1 with one shared subject value for the single-key check",
+        "Returns status 0 with zero shared site-subject pairs for the composite check",
+        "Distinguishes repeated identifiers within training from duplicate records and cross-split overlap",
         "Reports counts without exposing subject values and states scope"
       ]
     }
